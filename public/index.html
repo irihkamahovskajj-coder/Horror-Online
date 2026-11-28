@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07090c">
+  <title>HOLLOW — Horror Online</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div id="deviceScreen" class="screen">
+    <div class="brand small">NIGHTFALL <span>NETWORK</span></div>
+    <div class="device-card">
+      <div class="eyebrow">MULTIPLAYER HORROR EXPERIENCE</div>
+      <h1>КАКОЕ УСТРОЙСТВО<br><em>ВЫ ИСПОЛЬЗУЕТЕ?</em></h1>
+      <p>Выберите режим управления перед входом в игру.</p>
+      <div class="device-options">
+        <button class="device-choice" id="pcChoice"><b class="device-icon">▣</b><strong>КОМПЬЮТЕР</strong><small>Клавиатура и мышь</small></button>
+        <button class="device-choice" id="mobileChoice"><b class="device-icon">▯</b><strong>ТЕЛЕФОН</strong><small>Сенсорное управление · горизонтально</small></button>
+      </div>
+      <div class="tiny-note">Рекомендуется играть в наушниках</div>
+    </div>
+  </div>
+
+  <div id="menuScreen" class="screen hidden">
+    <div class="menu-bg"></div>
+    <header class="topbar"><div class="brand">NIGHTFALL <span>NETWORK</span></div><div class="online-label"><i></i> ONLINE HORROR</div></header>
+    <main class="menu-layout">
+      <section class="menu-copy">
+        <div class="eyebrow">THE NIGHT IS NOT EMPTY</div>
+        <h1>HOLLOW<span>.</span></h1>
+        <p class="subtitle">ОДИН ДОМ. ПЯТЬДЕСЯТ ГОЛОСОВ.<br>И НЕ ВСЕ ОНИ ПРИНАДЛЕЖАТ ИГРОКАМ.</p>
+        <div class="menu-buttons">
+          <button class="primary" id="createBtn">СОЗДАТЬ СЕРВЕР <span>→</span></button>
+          <div class="join-row"><input id="roomCode" maxlength="8" placeholder="КОД КОМНАТЫ"><button id="joinBtn">ПОДКЛЮЧИТЬСЯ</button></div>
+          <button class="text-btn" id="settingsBtn">НАСТРОЙКИ</button>
+        </div>
+        <div class="name-row"><label for="playerName">ВАШ НИК</label><input id="playerName" maxlength="18" value="Survivor"></div>
+        <div id="menuStatus" class="status">Подключение к сетевому узлу...</div>
+      </section>
+      <div class="menu-stamp">CHAPTER 01<br><b>THE ABANDONED</b><br><span>CO-OP SURVIVAL</span></div>
+    </main>
+    <footer>HOLLOW // EARLY ACCESS <span>v0.1.0</span></footer>
+  </div>
+
+  <div id="gameScreen" class="hidden">
+    <div id="gameCanvas"></div>
+    <div class="vignette"></div>
+    <div class="hud-top"><div class="room-pill">ROOM <b id="roomLabel">------</b></div><div class="players-pill"><i></i><b id="playerCount">1</b>/50 SURVIVORS</div><button id="leaveBtn">ВЫЙТИ ✕</button></div>
+    <div class="crosshair"><i></i><b></b></div>
+    <div class="location-label"><span>●</span> ЗАБРОШЕННАЯ УСАДЬБА <small>23:47 — ТУМАН</small></div>
+    <div id="playerList" class="player-list"></div>
+    <div id="chatBox" class="chat-box"><div id="chatMessages"></div><form id="chatForm"><input id="chatInput" maxlength="180" placeholder="Сообщение..."><button>➤</button></form></div>
+    <div id="mobileControls" class="mobile-controls hidden">
+      <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
+      <button id="runBtn" class="run-btn">БЕЖАТЬ</button>
+      <div class="look-hint">ПРОВЕДИТЕ ДЛЯ ОБЗОРА</div>
+    </div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeSettings">×</button><div class="eyebrow">PREFERENCES</div><h2>НАСТРОЙКИ</h2><label>Чувствительность мыши <input id="sensitivity" type="range" min="0.3" max="2.5" step="0.1" value="1"></label><label class="check"><input id="soundToggle" type="checkbox" checked> Звуковые эффекты (скоро)</label><p>На телефоне используйте горизонтальную ориентацию. Некоторые браузеры блокируют автоматический поворот.</p></div></div>
+
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
